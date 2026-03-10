@@ -1,0 +1,6 @@
+{
+  "name": "Polish Profile Summary",
+  "description": "Generates a competency-based professional profile summary from experience descriptions, focusing on skills and expertise rather than career history.",
+  "model_hint": "",
+  "is_active": true
+}

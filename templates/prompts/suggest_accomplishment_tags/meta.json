@@ -1,0 +1,6 @@
+{
+  "name": "Accomplishment Tag Suggester",
+  "description": "Suggests relevant tags for an accomplishment based on its description, impact, and category.",
+  "model_hint": "",
+  "is_active": true
+}

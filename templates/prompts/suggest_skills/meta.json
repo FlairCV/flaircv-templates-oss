@@ -1,0 +1,6 @@
+{
+  "name": "Skill Suggestions",
+  "description": "Suggests skills based on the user's work experiences, accomplishments, and a target job title.",
+  "model_hint": "",
+  "is_active": true
+}

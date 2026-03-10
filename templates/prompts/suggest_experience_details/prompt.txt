@@ -1,0 +1,16 @@
+Suggest 10-15 common responsibilities, tasks, and activities for someone with the following role:
+
+Job Title: {{job_title}}
+Company: {{company_name}}
+
+Existing details (avoid duplicates):
+{{existing_details_json}}
+
+Return as a JSON array of objects with a single key: content (string).
+Each content string should be a raw, factual statement describing a specific task or responsibility.
+Keep them concise (1-2 sentences each). Do NOT use bullet point prefixes.
+Focus on concrete, specific activities rather than vague descriptions.
+Examples of good details:
+- "Managed a team of 5 frontend developers building the customer portal"
+- "Conducted weekly code reviews for pull requests across 3 microservices"
+- "Migrated legacy jQuery codebase to React with TypeScript"

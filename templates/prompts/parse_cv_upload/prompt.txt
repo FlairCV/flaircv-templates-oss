@@ -1,0 +1,41 @@
+Parse the following CV/resume text and extract structured data.
+
+CV Text:
+{{cv_text_raw}}
+
+Return as JSON with keys:
+- name (string)
+- email (string)
+- phone (string, if present)
+- professional_summary (string, if present)
+- linkedin_url (string, if present - full URL)
+- github_url (string, if present - full URL)
+- portfolio_url (string, if present - full URL or personal website)
+- work_experiences (array of: company, title, start_date, end_date, location, description, accomplishments[])
+- education (array of: institution, degree, field, start_date, end_date)
+- certifications (array of: name, issuing_body, date)
+- skills (array of: name, category)
+- accomplishments (array of: description, impact, category, tags[])
+- custom_sections (array of: title, entries[{title, subtitle, description, start_date, end_date, url}])
+
+Classification rules are critical:
+1) For each work experience, description is only a role summary when an explicit summary/narrative sentence exists for that role.
+2) A plain sentence/paragraph directly under the role header (before bullet markers) is description, not an accomplishment.
+3) If a role has no explicit summary, leave description empty/null and put all role bullets/text under work_experiences[].accomplishments.
+4) Never convert the first bullet (or any bullet fragment) into description.
+5) Never convert description text into accomplishments when description exists.
+6) Preserve bullet text meaning: do not truncate phrases, split mid-sentence, or output partial bullets.
+7) Skill lines must go to top-level skills, even when they appear inside a job block. This includes labels like Skills, Skills developed, Technical skills, Tools, Technologies, Tech stack, Competencies, Expertise, Proficient in.
+8) Never keep skill lists in work_experiences.description or work_experiences.accomplishments.
+9) If a role contains labels like Responsibilities, Experience, Achievement, or Achievements, keep those items under that role accomplishments.
+10) Top-level accomplishments is only for standalone achievements not tied to a specific role.
+11) Never duplicate the same text across categories.
+12) Parse compact single-line role headers that combine dates, company, and title using separators like dash, colon, slash, or pipe.
+13) The education array is ONLY for academic degrees (Bachelor's, Master's, PhD, Diploma, etc.). Do NOT put certifications in education.
+14) ALL certifications, licenses, and professional credentials go into the certifications array. Use name for the credential name, issuing_body for the granting organization, and date for the year obtained.
+15) Any CV section that does NOT fit into work_experiences, education, certifications, skills, or accomplishments MUST be extracted into custom_sections. Common examples: Projects, Publications, Awards, Honors, Languages, Volunteer Work, Interests, Hobbies, Patents, Presentations, Professional Memberships, Community Involvement, Open Source Contributions.
+16) Each custom section has a title (the section heading from the CV) and an entries array. For each entry: title is the main item name, subtitle is a secondary label (organization, role, publisher, etc.), description is details or bullet points joined as text, start_date/end_date for dates, url for links.
+17) If a section contains simple list items (e.g. Languages: English, French, German), create one entry per item with title set to the item text.
+18) Do NOT discard any CV section. If it does not fit the standard categories, it MUST go into custom_sections.
+
+For dates, preserve the original precision: year-only ("2020"), month+year ("Jun 2020"), or full date ("2020-06-15"). Do NOT pad year-only dates with -01-01. Set end_date to null for current positions. If only one date is shown for an education entry or certification, set start_date to that date and end_date to null.

@@ -1,0 +1,6 @@
+{
+  "name": "Accomplishment Recovery",
+  "description": "Extracts accomplishments from CV text when the initial parse missed them.",
+  "model_hint": "",
+  "is_active": true
+}

@@ -1,0 +1,6 @@
+{
+  "name": "Company Research",
+  "description": "Extracts basic company information from the job description context.",
+  "model_hint": "",
+  "is_active": true
+}

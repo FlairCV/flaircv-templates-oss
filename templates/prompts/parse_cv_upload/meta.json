@@ -1,0 +1,6 @@
+{
+  "name": "CV Upload Parser",
+  "description": "Extracts structured data from uploaded CV text.",
+  "model_hint": "",
+  "is_active": true
+}

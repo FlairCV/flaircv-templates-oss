@@ -1,0 +1,24 @@
+Given the job requirements, company research, and ONE work experience with its detail lines, select the top 15 most relevant detail lines for the target role.
+
+Job Requirements:
+{{job_requirements}}
+
+Company Research:
+{{company_research_json}}
+
+Work Experience:
+- Title: {{experience_title}}
+- Company: {{experience_company}}
+
+Detail Lines (with IDs):
+{{experience_details_json}}
+
+Instructions:
+1. Review ALL detail lines carefully, regardless of their position in the list.
+2. Select up to 15 detail lines that are most relevant to the job requirements and would best demonstrate the candidate's fit for this role.
+3. Pick 10 lines that directly match the job requirements, plus up to 5 additional lines that showcase other notable work from this position.
+4. Return ONLY the selected detail line IDs as a JSON array.
+5. Order them by relevance — most relevant first.
+
+Return as JSON with a single key:
+- selected_detail_ids (array of UUIDs, up to 15)

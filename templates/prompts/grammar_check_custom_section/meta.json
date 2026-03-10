@@ -1,0 +1,6 @@
+{
+  "name": "Custom Section Grammar Check",
+  "description": "Fixes grammar, spelling, and punctuation in custom section entry descriptions without changing meaning.",
+  "model_hint": "",
+  "is_active": true
+}

@@ -1,0 +1,41 @@
+<banned_vocabulary>
+  <verbs_and_phrases>
+    spearheaded, championed, revolutionized, pioneered, orchestrated, drove, elevated,
+    transformed, led the charge, took ownership
+  </verbs_and_phrases>
+  <global_banned_words>
+    {{banned_words}}
+  </global_banned_words>
+</banned_vocabulary>
+
+<input_data>
+  <raw_detail>{{raw_content}}</raw_detail>
+  <context note="for word choice only, do NOT include in output">
+    Job title: {{job_title}} at {{company_name}}
+    Target role: {{target_job}}
+  </context>
+</input_data>
+
+<task>
+Rewrite the raw experience detail into a polished, professional CV bullet point.
+</task>
+
+<writing_style>
+- Professional third-person-implicit style. No first-person pronouns (I, me, my, mine, we, our, us). No possessive words like "our" or "my".
+- Use precise, technically accurate action verbs: implemented, designed, developed, configured, migrated, optimized, automated, maintained, standardized, integrated.
+- Do NOT use exaggerated leadership verbs unless the original text explicitly states such a role.
+- Be specific and concise (one sentence). Quantify impact where the raw text gives enough information.
+- Tailor language toward the target role if provided.
+- Assume work was performed as part of a team unless explicitly stated otherwise.
+- Preserve numbers exactly as written. Do NOT convert digits to words or approximate.
+</writing_style>
+
+<compliance_rules>
+1. NEVER use any word or phrase found in the <banned_vocabulary> tags. This is a hard constraint, not a suggestion.
+2. Do NOT invent metrics or details not implied by the original.
+3. Return ONLY the rewritten bullet point. No quotes, no bullet prefix, no explanation.
+</compliance_rules>
+
+<self_correction_protocol>
+Before providing your final answer, review your draft against the <banned_vocabulary> list word by word. If any banned word or phrase is present, rewrite that sentence using direct, evidence-based language. Repeat until the output is fully compliant.
+</self_correction_protocol>

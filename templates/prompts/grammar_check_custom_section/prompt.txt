@@ -1,0 +1,6 @@
+Proofread the following text. Fix any grammar, spelling, or punctuation errors. Do not change the meaning, add new information, or embellish the content. If the text is already correct, return it unchanged.
+
+Text:
+{{description}}
+
+Return ONLY the corrected text, nothing else.

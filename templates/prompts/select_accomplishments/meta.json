@@ -1,0 +1,6 @@
+{
+  "name": "Accomplishment Selector",
+  "description": "Selects the top 5 most relevant accomplishments from the user database based on job requirements and company research.",
+  "model_hint": "",
+  "is_active": true
+}

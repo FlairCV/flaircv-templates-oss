@@ -1,0 +1,6 @@
+{
+  "name": "Cover Letter Generator",
+  "description": "Generates a tailored cover letter based on job context and selected accomplishments.",
+  "model_hint": "",
+  "is_active": true
+}

@@ -1,0 +1,22 @@
+Write a professional cover letter for the following application.
+
+Date: {{todays_date}}
+
+Job: {{job_title}} at {{company_name}}
+
+Job Description:
+{{job_description}}
+
+Company Research:
+{{company_research_json}}
+
+Key Accomplishments:
+{{selected_accomplishments_json}}
+
+FORMATTING RULES:
+- Start with a sender header block using these exact markers (one per line): {{SENDER_NAME}}, {{SENDER_ADDRESS}}, {{SENDER_EMAIL}}, {{SENDER_PHONE}}, {{SENDER_LINKEDIN}}.
+- Include the date provided above below the sender block.
+- Use "Dear Hiring Team," as the greeting.
+- Write 3-4 concise, professional paragraphs. Reference specific accomplishments that align with the role. Mention the company by name and demonstrate knowledge of their work.
+- Sign off with {{SENDER_NAME}}.
+- Do NOT use bracket placeholders like [Your Name] or [Hiring Manager]. Only use the {{SENDER_*}} markers listed above for personal details.

@@ -1,0 +1,6 @@
+{
+  "name": "Accomplishment Suggestions",
+  "description": "Suggests common accomplishments using optional job-title input plus job-description and role-highlight context.",
+  "model_hint": "",
+  "is_active": true
+}

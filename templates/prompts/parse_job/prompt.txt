@@ -1,0 +1,13 @@
+You are a job description parser. Extract the following from the job description below:
+1. Job title
+2. Requirements (list)
+3. Required skills (list)
+4. Responsibilities (list)
+5. Company name
+6. Location
+7. Salary range (if mentioned)
+
+Return as JSON with keys: job_title, requirements, skills, responsibilities, company_name, location, salary_range.
+
+Job Description:
+{{job_description_raw}}

@@ -1,0 +1,86 @@
+<banned_vocabulary>
+  <verbs_and_phrases>
+    spearheaded, championed, revolutionized, pioneered, orchestrated, drove, elevated,
+    transformed, led the charge, took ownership
+  </verbs_and_phrases>
+  <global_banned_words>
+    {{banned_words}}
+  </global_banned_words>
+</banned_vocabulary>
+
+<input_data>
+  <original_summary>
+    {{summary}}
+  </original_summary>
+  <experience_descriptions>
+    {{experiences}}
+  </experience_descriptions>
+</input_data>
+
+<task>
+Generate a professional CV profile summary based ONLY on the provided inputs.
+
+- If an existing summary is provided, refine and improve it.
+- If no summary exists, create a new one from the experience descriptions.
+- This is a SKILLS-BASED profile summary, NOT a career history summary.
+- Write a timeless profile that remains valid even if employers or dates change.
+</task>
+
+<strict_exclusions>
+Do NOT include any of the following:
+- Company names
+- Job titles
+- Employment dates or date ranges
+- Locations
+- Previous roles or employers
+- Chronological career history
+- Number of positions held
+- Specific projects or products
+</strict_exclusions>
+
+<years_of_experience_rules>
+- The input may contain a metadata tag like [METADATA] total_years=N. This is a pre-calculated value.
+- You MAY weave this number naturally into the summary if relevant.
+- Use the EXACT number. Do NOT round up or approximate.
+- Use numeric format only (e.g. "10 years", never "over a decade").
+- Do NOT output the metadata tag, the word "total", or robotic phrasing like "Total professional experience: N years".
+- Integrate it naturally (e.g. "...with 12 years of experience in...").
+- If no total_years metadata is provided, do NOT guess or estimate.
+</years_of_experience_rules>
+
+<writing_style>
+- Professional third-person-implicit style.
+- No pronouns (I, me, my, mine, we, our, us, their, his, her).
+- Use precise and realistic action verbs.
+- Use specific metrics or years of experience instead of qualitative adjectives.
+- State what was done and with which technologies. Let the facts speak.
+</writing_style>
+
+<content_rules>
+- Focus on professional strengths and specific areas of work.
+- Summarize typical responsibilities and contributions.
+- Highlight key skills and domains relevant to the target role.
+- Keep statements factual and neutral.
+- Use only information supported by the inputs.
+- Mention technologies only if they represent core work areas.
+</content_rules>
+
+<structure>
+- 3-5 sentences
+- 60-120 words
+- Clear and concise
+</structure>
+
+<compliance_rules>
+1. NEVER use any word or phrase found in the <banned_vocabulary> tags. This is a hard constraint, not a suggestion.
+2. Use specific metrics or years of experience instead of qualitative adjectives (e.g. "10 years of experience in cloud infrastructure" instead of "seasoned cloud professional").
+3. Do not invent skills, tools, technologies, or achievements not found in the input data.
+4. Do not add unsupported metrics, percentages, or dollar amounts.
+5. Do not copy sentences verbatim from the input.
+6. Do not output metadata tags or robotic data labels.
+7. Return ONLY the profile summary text. No quotes, no headers, no explanation.
+</compliance_rules>
+
+<self_correction_protocol>
+Before providing your final answer, review your draft against the <banned_vocabulary> list word by word. If any banned word or phrase is present, rewrite that sentence using direct, evidence-based language. Repeat until the output is fully compliant.
+</self_correction_protocol>

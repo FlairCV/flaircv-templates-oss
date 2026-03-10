@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>{{.Contact.Name}} - CV</title>
+<style>
+*, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+
+@page { size: A4; margin: 20mm 18mm; }
+
+body { font-family: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; font-size: 10pt; line-height: 1.45; color: #1e293b; -webkit-print-color-adjust: exact; print-color-adjust: exact; width: 210mm; margin: 0 auto; padding: 20mm 18mm; background: white; min-height: 297mm; }
+
+a { color: #2563eb; text-decoration: none; }
+a:hover { text-decoration: underline; }
+
+.header { padding-bottom: 14px; border-bottom: 2px solid #2563eb; margin-bottom: 14px; }
+.header h1 { font-size: 22pt; font-weight: 700; letter-spacing: -0.03em; color: #0f172a; line-height: 1.1; }
+.header .title { font-size: 11pt; color: #2563eb; font-weight: 500; margin-top: 2px; }
+.contact-row { display: flex; flex-wrap: wrap; gap: 4px 14px; margin-top: 8px; font-size: 9pt; color: #64748b; }
+
+section { margin-top: 16px; }
+section > h2 { font-size: 8.5pt; font-weight: 700; text-transform: uppercase; letter-spacing: 0.1em; color: #2563eb; margin-bottom: 8px; break-after: avoid; page-break-after: avoid; }
+
+.entry { margin-bottom: 12px; }
+.entry-head { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; break-after: avoid; page-break-after: avoid; }
+.entry-role { font-size: 10.5pt; font-weight: 600; color: #0f172a; }
+.entry-org { font-size: 10pt; color: #475569; font-weight: 400; }
+.entry-date { font-size: 9pt; color: #64748b; white-space: nowrap; flex-shrink: 0; font-weight: 500; }
+.entry-location { font-size: 9pt; color: #94a3b8; margin-top: 1px; }
+.entry-desc { font-size: 9.5pt; color: #475569; margin-top: 3px; line-height: 1.45; }
+.entry ul { margin-top: 4px; padding-left: 16px; }
+.entry li { font-size: 9.5pt; line-height: 1.45; margin-bottom: 2px; color: #334155; }
+.entry li::marker { color: #2563eb; }
+
+.summary-text { font-size: 9.5pt; color: #334155; line-height: 1.55; }
+
+.skills-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 4px 28px; font-size: 9.5pt; break-inside: avoid; page-break-inside: avoid; }
+.skill-item { display: flex; gap: 6px; break-inside: avoid; page-break-inside: avoid; }
+.skill-item .cat { font-weight: 600; color: #0f172a; white-space: nowrap; }
+.skill-item .val { color: #475569; }
+
+.edu-details { font-size: 9pt; color: #64748b; margin-top: 2px; }
+
+@media print { body { background: white; width: auto; padding: 0; min-height: auto; } }
+</style>
+</head>
+<body>
+<header class="header">
+  <h1>{{.Contact.Name}}</h1>
+  {{if .Contact.Title}}<div class="title">{{.Contact.Title}}</div>{{end}}
+  <div class="contact-row">
+    {{if .Contact.Email}}<span>{{.Contact.Email}}</span>{{end}}
+    {{if .Contact.Phone}}<span>{{.Contact.Phone}}</span>{{end}}
+    {{if .Contact.Location}}<span>{{.Contact.Location}}</span>{{end}}
+    {{if .Contact.LinkedIn}}<span>{{.Contact.LinkedIn}}</span>{{end}}
+    {{if .Contact.GitHub}}<span>{{.Contact.GitHub}}</span>{{end}}
+    {{if .Contact.Portfolio}}<span>{{.Contact.Portfolio}}</span>{{end}}
+  </div>
+</header>
+
+{{if .Summary}}
+<section>
+  <h2>Summary</h2>
+  <p class="summary-text">{{.Summary}}</p>
+</section>
+{{end}}
+
+{{if .Accomplishments}}
+<section>
+  <h2>Key Accomplishments</h2>
+  <ul>{{range .Accomplishments}}<li>{{.}}</li>{{end}}</ul>
+</section>
+{{end}}
+
+{{if .Experience}}
+<section>
+  <h2>Experience</h2>
+  {{range .Experience}}
+  <div class="entry">
+    <div class="entry-head">
+      <div>
+        <span class="entry-role">{{.Title}}</span>{{if .Company}}<span class="entry-org"> at {{.Company}}</span>{{end}}
+      </div>
+      {{if .DateRange}}<span class="entry-date">{{.DateRange}}</span>{{end}}
+    </div>
+    {{if .Location}}<div class="entry-location">{{.Location}}</div>{{end}}
+    {{if .Description}}<p class="entry-desc">{{.Description}}</p>{{end}}
+    {{if .Bullets}}<ul>{{range .Bullets}}<li>{{.}}</li>{{end}}</ul>{{end}}
+  </div>
+  {{end}}
+</section>
+{{end}}
+
+{{if .Education}}
+<section>
+  <h2>Education</h2>
+  {{range .Education}}
+  <div class="entry">
+    <div class="entry-head">
+      <div>
+        <span class="entry-role">{{.Degree}}</span>{{if .Institution}}<span class="entry-org"> — {{.Institution}}</span>{{end}}
+      </div>
+      {{if .DateRange}}<span class="entry-date">{{.DateRange}}</span>{{end}}
+    </div>
+    {{if .Details}}<div class="edu-details">{{.Details}}</div>{{end}}
+  </div>
+  {{end}}
+</section>
+{{end}}
+
+{{if .Certifications}}
+<section>
+  <h2>Certifications</h2>
+  {{range .Certifications}}
+  <div class="entry">
+    <div class="entry-head">
+      <div>
+        <span class="entry-role">{{.Name}}</span>{{if .IssuingBody}}<span class="entry-org"> — {{.IssuingBody}}</span>{{end}}
+      </div>
+      {{if .DateRange}}<span class="entry-date">{{.DateRange}}</span>{{end}}
+    </div>
+  </div>
+  {{end}}
+</section>
+{{end}}
+
+{{if .CustomSections}}
+{{range .CustomSections}}
+<section>
+  <h2>{{.Title}}</h2>
+  {{range .Entries}}
+  <div class="entry">
+    <div class="entry-head">
+      <div>
+        {{if .Title}}<span class="entry-role">{{.Title}}</span>{{end}}{{if .Subtitle}}<span class="entry-org"> at {{.Subtitle}}</span>{{end}}
+      </div>
+      {{if .DateRange}}<span class="entry-date">{{.DateRange}}</span>{{end}}
+    </div>
+    {{if .Description}}<p class="entry-desc">{{.Description}}</p>{{end}}
+    {{if .URL}}<div class="entry-location">{{.URL}}</div>{{end}}
+  </div>
+  {{end}}
+</section>
+{{end}}
+{{end}}
+
+{{if .Skills}}
+<section>
+  <h2>Technical Skills</h2>
+  <div class="skills-grid">
+    {{range .Skills}}<div class="skill-item"><span class="cat">{{.Category}}:</span> <span class="val">{{.Items}}</span></div>{{end}}
+  </div>
+</section>
+{{end}}
+</body>
+</html>

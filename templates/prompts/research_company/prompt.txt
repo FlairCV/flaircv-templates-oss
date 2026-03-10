@@ -1,0 +1,7 @@
+Based on the following company name and job description, provide a brief research summary:
+
+Company: {{company_name}}
+Job Description: {{job_description}}
+
+Return as JSON with keys: industry, company_size_estimate, culture_notes, key_values.
+Keep responses concise and factual. If information is not available, set the value to null.

@@ -1,0 +1,6 @@
+{
+  "name": "Polish Accomplishment",
+  "description": "Rewrites a raw accomplishment description into a polished, ATS-friendly version while preserving the original meaning.",
+  "model_hint": "",
+  "is_active": true
+}

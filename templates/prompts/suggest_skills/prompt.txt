@@ -1,0 +1,23 @@
+Suggest 15-20 professional skills for someone with the following profile.
+
+Target job title: {{job_title}}
+
+Work experiences:
+{{experiences_json}}
+
+Accomplishments:
+{{accomplishments_json}}
+
+Existing skills (do NOT suggest these — they are already in the user's profile):
+{{existing_skills_json}}
+
+Return as a JSON array of objects with keys: name, category, proficiency.
+
+Rules:
+1. The "name" field is the skill name (e.g. "React", "Python", "Project Management", "AWS", "Docker").
+2. The "category" field MUST be one of: technical, soft, tool, certification, language.
+3. The "proficiency" field should be one of: beginner, intermediate, advanced, expert — inferred from the context.
+4. Do NOT suggest skills that already exist in the user's profile (see existing_skills_json).
+5. Derive suggestions from the user's actual experiences and accomplishments — do not invent skills that aren't implied by the data.
+6. Also suggest skills that are commonly needed for the target job title, even if not explicitly mentioned in experiences, but mark those as "beginner" or "intermediate" proficiency.
+7. Mix of technical and soft skills. Prioritize technical skills that are evident in the work history.

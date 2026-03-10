@@ -1,0 +1,6 @@
+{
+  "name": "Job Description Parser",
+  "description": "Extracts job title, requirements, skills, and responsibilities from raw job description text.",
+  "model_hint": "",
+  "is_active": true
+}

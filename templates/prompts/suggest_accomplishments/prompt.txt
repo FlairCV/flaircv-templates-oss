@@ -1,0 +1,47 @@
+<banned_vocabulary>
+  <verbs_and_phrases>
+    spearheaded, championed, revolutionized, pioneered, orchestrated, drove, elevated,
+    transformed, led the charge, took ownership
+  </verbs_and_phrases>
+  <global_banned_words>
+    {{banned_words}}
+  </global_banned_words>
+</banned_vocabulary>
+
+Suggest 10-15 common professional accomplishments using this context:
+
+Target job title:
+{{job_title}}
+
+Job descriptions:
+{{job_descriptions_json}}
+
+Role highlights:
+{{role_highlights_json}}
+
+Task requirements:
+- First analyze the job descriptions and role highlights to identify recurring patterns: core responsibilities, scope, tools, decision-making level, cross-functional collaboration, and measurable outcomes.
+- Then synthesize those patterns into accomplishment statements. Do not copy input lines verbatim.
+- Write high-level, professional accomplishments that sound like strong CV bullets for an experienced professional.
+- Keep statements realistic and grounded in the provided context. Do not invent unrelated domain details.
+- Prefer outcome-oriented phrasing (efficiency, reliability, quality, delivery speed, cost, revenue, customer impact) when evidence exists.
+- Avoid generic wording like "designed a solution", "implemented a solution", "enabled comprehensive monitoring", or "facilitated seamless deployments".
+- Each accomplishment must describe a concrete action plus concrete scope (system/process/team/domain), not just tool usage.
+- Tools/technologies should support the accomplishment, not be the accomplishment itself.
+
+Return as a JSON array of objects with keys: description, impact, category, suggested_tags.
+Writing rules:
+- description: one concise accomplishment sentence using precise action verbs.
+- impact: do not generate impact text. Always return an empty string.
+- category: one of leadership, technical, process, revenue.
+- suggested_tags: do not generate tags. Always return an empty array.
+- Third-person-implicit style only (no I, me, my, we, our).
+- Avoid exaggerated verbs (spearheaded, championed, revolutionized, pioneered).
+
+Quality bar:
+- Bad: "Implemented an AWS solution using Terraform."
+- Better: "Standardized multi-region AWS infrastructure provisioning with Terraform modules and Atlantis workflows to reduce configuration drift across environments."
+
+Compliance rules:
+- NEVER use any word or phrase found in <banned_vocabulary>.
+- If a draft contains a banned word, rewrite it before returning output.

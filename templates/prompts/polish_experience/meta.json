@@ -1,0 +1,6 @@
+{
+  "name": "Polish Experience Description",
+  "description": "Rewrites a raw work experience description into a polished, ATS-friendly version while preserving the original meaning.",
+  "model_hint": "",
+  "is_active": true
+}

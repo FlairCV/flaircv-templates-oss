@@ -1,0 +1,6 @@
+{
+  "name": "Experience Detail Selector",
+  "description": "Selects the top 15 most relevant detail lines from a single work experience based on job requirements and company research.",
+  "model_hint": "",
+  "is_active": true
+}

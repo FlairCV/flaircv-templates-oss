@@ -1,0 +1,6 @@
+{
+  "name": "Experience Detail Suggestions",
+  "description": "Suggests common responsibilities and activities for a given job title at a company.",
+  "model_hint": "",
+  "is_active": true
+}

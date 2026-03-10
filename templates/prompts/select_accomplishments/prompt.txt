@@ -1,0 +1,18 @@
+Given the job requirements, company research, and the candidate's accomplishments, select the top 5 most relevant accomplishments to include in a tailored CV.
+
+Job Requirements:
+{{job_requirements}}
+
+Company Research:
+{{company_research_json}}
+
+Candidate Accomplishments:
+{{accomplishments_json}}
+
+Instructions:
+1. Select the top 5 accomplishments that best match the job requirements and would be most impactful for this specific role at this company.
+2. Return ONLY the selected accomplishment IDs as a JSON array.
+3. Order them by relevance — most relevant first.
+
+Return as JSON with a single key:
+- selected_accomplishment_ids (array of UUIDs, exactly 5)

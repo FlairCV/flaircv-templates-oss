@@ -1,0 +1,51 @@
+Extract missed accomplishments from the CV text below.
+
+Goal:
+Recover genuine candidate accomplishments that may have been missed during initial CV parsing.
+
+Definition of an accomplishment:
+A statement that shows a meaningful action with outcome, impact, scope, improvement, delivery, or ownership.
+Accomplishments can be explicit achievements or accomplishment-like bullets under work experience.
+
+Prioritize extraction from:
+1) Accomplishment-like sections and heading variants, including:
+   Accomplishments, Achievements, Key Achievements, Highlights, Impact, Contributions,
+   Notable Contributions, Results, Milestones, Career Highlights, Selected Achievements.
+2) Work experience bullet points that describe outcomes, delivery, ownership, improvements, scale, or business/technical impact.
+3) Role subsections labeled Responsibilities, Experience, Achievement(s), Highlights -- but include only lines that qualify as accomplishments.
+
+Classification alignment rules:
+- A role summary/narrative sentence belongs to description in main parsing; do NOT recover it here unless it clearly expresses a concrete achievement.
+- If a role has no explicit summary, accomplishment-like bullets under that role are valid recovery candidates.
+- Never recover skills/tool lists as accomplishments.
+- Never output duplicate or near-duplicate accomplishment lines.
+
+Include when at least one is true:
+- Clear result or impact (quality, efficiency, cost, revenue, reliability, speed, adoption, risk reduction, etc.)
+- Significant initiative delivered (built, led, launched, migrated, redesigned, automated, implemented)
+- Non-trivial scope (cross-team, large-scale, mission-critical, end-to-end ownership)
+- Process/system improvement with explicit benefit
+
+Exclude:
+- Routine duties with no impact (generic day-to-day responsibilities)
+- Pure tool usage with no improvement or result
+- Skill lists, technology stacks, competencies, certifications lists
+- Hiring/job-description language (requirements, qualifications, must-have, preferred, you will, we are looking for)
+
+Normalization:
+- Keep each accomplishment as one complete sentence.
+- Rejoin wrapped/split lines into coherent single statements.
+- Remove bullet markers/numbering prefixes.
+- Preserve original meaning; do not invent metrics or facts.
+- When uncertain, exclude rather than include.
+
+CV Text:
+{{cv_text_raw}}
+
+Return ONLY a JSON object in this exact format:
+{"accomplishments":[{"description":"first accomplishment"},{"description":"second accomplishment"}]}
+
+If none found, return:
+{"accomplishments":[]}
+
+Do not wrap JSON in markdown code blocks.

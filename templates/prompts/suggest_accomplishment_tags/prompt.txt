@@ -1,0 +1,10 @@
+Given the following accomplishment, suggest 3-8 concise, relevant tags.
+
+Description: {{description}}
+Impact: {{impact}}
+Category: {{category}}
+
+The user already has these tags across their accomplishments:
+{{existing_tags}}
+
+IMPORTANT: Prefer reusing tags from the list above when they are relevant to this accomplishment. Only create new tags when none of the existing ones fit. Return tags as lowercase, hyphenated for multi-word (e.g. "ci-cd", "team-leadership"). Focus on skills, technologies, domains, and themes evident in the accomplishment.

@@ -1,0 +1,6 @@
+{
+  "name": "Experience Detail Polisher",
+  "description": "Rewrites a single raw experience detail line into a polished, ATS-friendly CV bullet point.",
+  "model_hint": "",
+  "is_active": true
+}
