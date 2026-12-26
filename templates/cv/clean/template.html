@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="{{.I18n.Lang}}">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -50,6 +50,9 @@ section > h2 { font-size: 9pt; font-weight: 700; text-transform: uppercase; lett
 .entry-desc { font-size: 9.5pt; color: #444; margin-top: 3px; line-height: 1.4; }
 .entry ul { margin-top: 3px; padding-left: 16px; }
 .entry li { font-size: 9.5pt; line-height: 1.4; margin-bottom: 1.5px; color: #333; }
+/* Accomplishments list: indented like the experience bullets so the
+   markers sit inside the content edge (the reset above zeroes list padding). */
+ul.accomplishments { padding-left: 16px; }
 
 .summary-text { font-size: 9.5pt; color: #333; line-height: 1.5; }
 
@@ -79,21 +82,21 @@ section > h2 { font-size: 9pt; font-weight: 700; text-transform: uppercase; lett
 
 {{if .Summary}}
 <section>
-  <h2>Professional Summary</h2>
+  <h2>{{index .I18n.Labels "professional_summary"}}</h2>
   <p class="summary-text">&nbsp;&nbsp;&nbsp;&nbsp;{{.Summary}}</p>
 </section>
 {{end}}
 
 {{if .Accomplishments}}
 <section>
-  <h2>Key Accomplishments</h2>
-  <ul>{{range .Accomplishments}}<li>{{.}}</li>{{end}}</ul>
+  <h2>{{index .I18n.Labels "key_accomplishments"}}</h2>
+  <ul class="accomplishments">{{range .Accomplishments}}<li>{{.}}</li>{{end}}</ul>
 </section>
 {{end}}
 
 {{if .Experience}}
 <section>
-  <h2>Professional Experience</h2>
+  <h2>{{index .I18n.Labels "professional_experience"}}</h2>
   {{range .Experience}}
   <div class="entry">
     <div class="entry-head">
@@ -112,7 +115,7 @@ section > h2 { font-size: 9pt; font-weight: 700; text-transform: uppercase; lett
 
 {{if .Education}}
 <section>
-  <h2>Education</h2>
+  <h2>{{index .I18n.Labels "education"}}</h2>
   {{range .Education}}
   <div class="entry">
     <div class="entry-head">
@@ -129,7 +132,7 @@ section > h2 { font-size: 9pt; font-weight: 700; text-transform: uppercase; lett
 
 {{if .Certifications}}
 <section>
-  <h2>Certifications</h2>
+  <h2>{{index .I18n.Labels "certifications"}}</h2>
   {{range .Certifications}}
   <div class="entry">
     <div class="entry-head">
@@ -165,7 +168,7 @@ section > h2 { font-size: 9pt; font-weight: 700; text-transform: uppercase; lett
 
 {{if .Skills}}
 <section>
-  <h2>Skills</h2>
+  <h2>{{index .I18n.Labels "skills"}}</h2>
   <table class="skills-table">
     {{range .Skills}}
     <tr><td class="cat">{{.Category}}</td><td class="items">{{.Items}}</td></tr>

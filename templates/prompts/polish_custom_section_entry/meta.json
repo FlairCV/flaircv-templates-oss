@@ -1,0 +1,6 @@
+{
+  "name": "Polish Custom Section Entry",
+  "description": "Rewrites a custom section entry description into polished CV text, or drafts one from the entry title and subtitle when the description is empty.",
+  "model_hint": "",
+  "is_active": true
+}

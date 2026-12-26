@@ -3,4 +3,7 @@ Proofread the following text. Fix any grammar, spelling, or punctuation errors. 
 Text:
 {{description}}
 
+Output language:
+{{output_language}}
+
 Return ONLY the corrected text, nothing else.

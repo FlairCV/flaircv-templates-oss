@@ -17,6 +17,7 @@
 
 <task>
 Rewrite this accomplishment into a polished, ATS-friendly CV bullet point.
+Return the final output in this language: {{output_language}}.
 </task>
 
 <writing_style>

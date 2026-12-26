@@ -19,6 +19,9 @@ Job descriptions:
 Role highlights:
 {{role_highlights_json}}
 
+Output language:
+{{output_language}}
+
 Task requirements:
 - First analyze the job descriptions and role highlights to identify recurring patterns: core responsibilities, scope, tools, decision-making level, cross-functional collaboration, and measurable outcomes.
 - Then synthesize those patterns into accomplishment statements. Do not copy input lines verbatim.

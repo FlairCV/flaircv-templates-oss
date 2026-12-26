@@ -18,6 +18,7 @@
 
 <task>
 Rewrite the raw experience detail into a polished, professional CV bullet point.
+Return the final output in this language: {{output_language}}.
 </task>
 
 <writing_style>

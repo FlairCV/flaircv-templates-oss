@@ -10,13 +10,17 @@ Job Description:
 Company Research:
 {{company_research_json}}
 
+Output language:
+{{output_language}}
+
 Key Accomplishments:
 {{selected_accomplishments_json}}
 
 FORMATTING RULES:
+- Write the ENTIRE letter in the output language given above — including the greeting, the date, and the sign-off. Never mix languages.
 - Start with a sender header block using these exact markers (one per line): {{SENDER_NAME}}, {{SENDER_ADDRESS}}, {{SENDER_EMAIL}}, {{SENDER_PHONE}}, {{SENDER_LINKEDIN}}.
-- Include the date provided above below the sender block.
-- Use "Dear Hiring Team," as the greeting.
+- Include the date provided above below the sender block, written in the conventional long date format of the output language.
+- Use the output language's standard professional greeting addressed to the hiring team (the equivalent of "Dear Hiring Team,").
 - Write 3-4 concise, professional paragraphs. Reference specific accomplishments that align with the role. Mention the company by name and demonstrate knowledge of their work.
 - Sign off with {{SENDER_NAME}}.
 - Do NOT use bracket placeholders like [Your Name] or [Hiring Manager]. Only use the {{SENDER_*}} markers listed above for personal details.

@@ -1,0 +1,6 @@
+{
+  "name": "Polish Education",
+  "description": "Rewrites an education or certification description into polished CV text, or drafts one from the degree, field of study and institution when the description is empty.",
+  "model_hint": "",
+  "is_active": true
+}

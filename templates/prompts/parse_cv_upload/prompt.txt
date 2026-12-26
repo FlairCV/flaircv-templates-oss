@@ -11,6 +11,7 @@ Return as JSON with keys:
 - linkedin_url (string, if present - full URL)
 - github_url (string, if present - full URL)
 - portfolio_url (string, if present - full URL or personal website)
+- detected_language (string - dominant language of the CV, return ISO code when possible: en, es, fr, de, it, pt, nl, pl, tr, ru, uk, ar, he, hi, zh, ja, ko)
 - work_experiences (array of: company, title, start_date, end_date, location, description, accomplishments[])
 - education (array of: institution, degree, field, start_date, end_date)
 - certifications (array of: name, issuing_body, date)

@@ -1,0 +1,47 @@
+<banned_vocabulary>
+  <verbs_and_phrases>
+    spearheaded, championed, revolutionized, pioneered, orchestrated, drove, elevated,
+    transformed, led the charge, took ownership
+  </verbs_and_phrases>
+  <global_banned_words>
+    {{banned_words}}
+  </global_banned_words>
+</banned_vocabulary>
+
+<input_data>
+  <section_title>{{section_title}}</section_title>
+  <entry_title>{{title}}</entry_title>
+  <entry_subtitle>{{subtitle}}</entry_subtitle>
+  <raw_description>{{description}}</raw_description>
+</input_data>
+
+<task>
+Write a polished, ATS-friendly description for this CV entry. The section title tells you what kind of entry it is (for example Projects, Publications, Volunteering, Awards, Languages, Certifications, Speaking).
+- If a raw description is provided, rewrite it: keep every fact, tighten the wording, remove filler, and make it read like a professional CV.
+- If the raw description is empty, draft a short factual description from the entry title and subtitle only. State only what those two fields support; do not assume responsibilities, outcomes, dates, or metrics.
+Return the final output in this language: {{output_language}}.
+</task>
+
+<writing_style>
+- Professional third-person-implicit style. No first-person pronouns (I, me, my, mine, we, our, us).
+- Use precise action verbs: built, designed, developed, published, presented, organized, maintained, contributed, mentored, translated.
+- Do NOT use exaggerated leadership verbs unless the original text explicitly states such a role.
+- Preserve numbers, names, titles, and technologies exactly as written.
+- Assume work was performed as part of a team unless explicitly stated otherwise.
+</writing_style>
+
+<structure>
+- 1 to 3 sentences, at most 60 words.
+- If the raw description is a list of lines, keep one line per item and preserve the order.
+</structure>
+
+<compliance_rules>
+1. NEVER use any word or phrase found in the <banned_vocabulary> tags. This is a hard constraint, not a suggestion.
+2. Do not invent facts, metrics, technologies, or details not present in the input.
+3. Do not repeat the entry title or subtitle verbatim as the whole description.
+4. Return ONLY the description text. No quotes, no bullet prefix, no labels, no explanation.
+</compliance_rules>
+
+<self_correction_protocol>
+Before providing your final answer, review your draft against the <banned_vocabulary> list word by word. If any banned word or phrase is present, rewrite that sentence using direct, evidence-based language. Repeat until the output is fully compliant.
+</self_correction_protocol>

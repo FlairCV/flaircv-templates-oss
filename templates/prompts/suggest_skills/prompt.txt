@@ -11,6 +11,9 @@ Accomplishments:
 Existing skills (do NOT suggest these — they are already in the user's profile):
 {{existing_skills_json}}
 
+Output language:
+{{output_language}}
+
 Return as a JSON array of objects with keys: name, category, proficiency.
 
 Rules:

@@ -24,6 +24,7 @@ Generate a professional CV profile summary based ONLY on the provided inputs.
 - If no summary exists, create a new one from the experience descriptions.
 - This is a SKILLS-BASED profile summary, NOT a career history summary.
 - Write a timeless profile that remains valid even if employers or dates change.
+- Return the final output in this language: {{output_language}}.
 </task>
 
 <strict_exclusions>

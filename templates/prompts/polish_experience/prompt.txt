@@ -25,6 +25,7 @@
 You are a high-end CV editor. Your task is to write a high-level, professional summary paragraph for a work experience entry. 
 The specific technical tasks and tools will be listed as bullet points underneath this paragraph, so do NOT list them exhaustively here. 
 Instead, synthesize the input into a cohesive narrative that describes the core function and scope of the role.
+Return the final output in this language: {{output_language}}.
 </task>
 
 <narrative_flow_rules>
